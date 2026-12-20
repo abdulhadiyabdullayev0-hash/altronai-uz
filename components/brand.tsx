@@ -12,7 +12,13 @@ export function LogoMark() {
   )
 }
 
-export function BrandLink({ className }: { className?: string }) {
+export function BrandLink({
+  className,
+  wordmarkClassName,
+}: {
+  className?: string
+  wordmarkClassName?: string
+}) {
   return (
     <a
       href="#top"
@@ -23,7 +29,7 @@ export function BrandLink({ className }: { className?: string }) {
       )}
     >
       <LogoMark />
-      <span>ALTRON AI</span>
+      <span className={cn('whitespace-nowrap', wordmarkClassName)}>ALTRON AI</span>
     </a>
   )
 }

@@ -1,13 +1,14 @@
 import { ArrowUpRight } from 'lucide-react'
 import { BrandLink } from '@/components/brand'
 import { ButtonLink } from '@/components/button-link'
+import { MobileNav } from '@/components/mobile-nav'
 import { NAV_LINKS, SITE } from '@/lib/site'
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-rule bg-paper/85 backdrop-blur-md">
-      <div className="wrap flex h-16 items-center justify-between gap-6 sm:h-[72px]">
-        <BrandLink />
+      <div className="wrap flex h-16 items-center justify-between gap-3 sm:h-[72px] sm:gap-6">
+        <BrandLink wordmarkClassName="max-[359px]:hidden" />
 
         <nav aria-label="Asosiy navigatsiya" className="hidden lg:block">
           <ul className="flex gap-[30px]">
@@ -24,7 +25,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <a
             href={SITE.demoUrl}
             target="_blank"
@@ -34,9 +35,15 @@ export function SiteHeader() {
             Demo
             <ArrowUpRight aria-hidden="true" className="size-[15px]" />
           </a>
-          <ButtonLink href={SITE.telegramUrl} external size="sm">
+          <ButtonLink
+            href={SITE.telegramUrl}
+            external
+            size="sm"
+            className="max-sm:h-10 max-sm:px-3.5 max-sm:text-[0.85rem]"
+          >
             Bepul boshlash
           </ButtonLink>
+          <MobileNav />
         </div>
       </div>
     </header>
